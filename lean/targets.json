@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023557-E2C9-ReciprocalQGammaKernelsAreStrictlySignRegular",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $0<q<1$, is the kernel $K_q(x,y)=1/\\Gamma_q(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?\n\nEquivalently, for each such $q$ and every integer $m\\ge 1$, does there exist a sign $\\varepsilon\\in\\{-1,1\\}$ such that every pair of real tuples $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$ satisfies\n$$\n\\varepsilon\\,\\det\\!\\left(\\left[K_q(x_i,y_j)\\right]_{i,j=1}^{m}\\right)>0?\n$$\nThe same sign must work for all choices of the two tuples at fixed $q$ and $m$.",
+          "title": "Strict sign regularity of reciprocal q-gamma kernels at every order",
+          "value": "The conjecture asks whether the sign of every ordered kernel determinant is determined by its size and the base parameter, with strict nonvanishing at all orders."
+        },
+        "zh": {
+          "statement": "对每个 $0<q<1$，核 $K_q(x,y)=1/\\Gamma_q(x+y)$ 在 $(0,\\infty)\\times(0,\\infty)$ 上是否对任意阶都严格符号正则？\n\n等价地，给定这样的 $q$ 和任意整数 $m\\ge 1$，是否存在符号 $\\varepsilon\\in\\{-1,1\\}$，使任意两组实数 $0<x_1<\\cdots<x_m$ 与 $0<y_1<\\cdots<y_m$ 都满足\n$$\n\\varepsilon\\,\\det\\!\\left(\\left[K_q(x_i,y_j)\\right]_{i,j=1}^{m}\\right)>0?\n$$\n固定 $q$ 和 $m$ 后，同一符号须适用于这两组点的所有取法。",
+          "title": "倒 q 伽马核的任意阶严格符号正则性",
+          "value": "这一猜想询问，对每个底数参数及每个阶数，任意严格递增的正实数行点与列点所形成的核行列式是否具有同一非零符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova",
+          "Yi Zhang"
+        ],
+        "locator": "Section Three, Example Eight, opening sentence on page seven. The function is defined in Example Seven and the sign condition in Definition Two point One on page three.",
+        "path": "README.md",
+        "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the continuous kernel conjecture in Example Eight and proved the related discrete result through order three in Appendix A, Lemma A point Two.",
+        "revision": "1517981779d60d976361472e8212784ccd3648ce",
+        "sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054"
+      },
+      "state": "preparing",
+      "target_digest": "b027573d14dfcaa1f67fc35c28c84f0f921d33e2048178af828315096f0bc9c0"
+    }
+  }
 }

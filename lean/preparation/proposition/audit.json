@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Neither endpoint of the base interval is included. Zero is outside each of the two positive coordinate domains.",
+      "clause": "base-and-continuous-kernel",
+      "conclusion": "The original question asks for strict sign regularity of this reciprocal sum kernel at every order. The Lean base quantifier governs the full determinant condition.",
+      "definitions": "At each base the kernel evaluates the reciprocal of q-gamma at a sum of the two coordinates, using the definition anchored separately below.",
+      "dependencies": "Example Eight supplies the kernel and base condition. The stated continuous axes follow Example Six and keep the argument within the positive real range used for Example Seven.",
+      "hypotheses": "The base hypotheses are strict positivity and strict upper bound one. Both coordinate domains are positive real half-lines, as in the neighboring continuous Example Six.",
+      "nonvacuity": "One half is an admissible real base and taking one in both coordinates yields a positive argument of the kernel.",
+      "quantifiers": "The base quantifier is universal over the real numbers and precedes the choice of an order, a sign and the points.",
+      "scope_and_credit": "Karp, Vishnyakova and Zhang pose this continuous conjecture in the first sentence of Example Eight on page seven of the second arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural product exponents include zero, as in Example Seven. The coordinate conditions ensure all evaluated arguments are strictly above zero.",
+      "clause": "infinite-product-and-q-gamma",
+      "conclusion": "The Lean quotient uses the real power of one minus the base with exponent one minus the argument. Its multiplication and division match the q-gamma formula in Example Seven.",
+      "definitions": "The product factors are one minus the product parameter times the corresponding natural power of the base. The q-gamma numerator uses the base as the product parameter, and the denominator uses the base raised to the real argument.",
+      "dependencies": "The Mathlib infinite product is taken over natural indices and agrees here with the limit of the initial finite products. Real powers are used for the generally nonintegral exponents in q-gamma.",
+      "hypotheses": "The base is strictly between zero and one and the gamma argument is positive at every evaluation. These conditions give a positive base for the real powers and product parameters between zero and one.",
+      "nonvacuity": "The deviations of the product factors from one form a summable geometric sequence and every factor is positive at the two required parameters. Each defining product consequently has positive limit.",
+      "quantifiers": "At a fixed admissible real base, each gamma argument in a matrix entry is the sum of two positive coordinates. Product indices range over the natural numbers starting at zero.",
+      "scope_and_credit": "Example Seven of the same paper provides the q-gamma and finite q-Pochhammer definitions and credits its cited references for the q-gamma formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one the ordering condition is automatic and the coordinate still has to be positive. Equal coordinates within a tuple fail the strict ordering condition at larger lengths.",
+      "clause": "positive-increasing-tuples",
+      "conclusion": "Each eligible pair supplies the rows and columns of the determinant tested with the common sign, as in the ordered point condition of Definition Two point One.",
+      "definitions": "A function from the finite linear order of size m to the reals represents an m-entry tuple in paper order. Strict monotonicity in the index encodes strict increase.",
+      "dependencies": "The finite index type, strict monotonicity and pointwise inequalities implement the ordered subsets and point choices of Definition Two point One on page three.",
+      "hypotheses": "The row points increase strictly, the column points increase strictly, and every point in each tuple is positive. The tuples can be chosen independently.",
+      "nonvacuity": "At every positive length, assigning the index plus one to each coordinate makes a strictly increasing tuple of positive reals in both variables.",
+      "quantifiers": "For each fixed base, positive order and candidate sign, the formula ranges over all ordered pairs of tuples of that size. Each coordinate positivity hypothesis ranges over all indices of its tuple.",
+      "scope_and_credit": "The two continuous coordinates in Example Eight are instantiated by arbitrary positive real tuples. Appendix A treats a different kernel on a product with a discrete coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is outside the paper criterion. Order one is included. The strict comparison excludes a zero determinant, whichever of the two signs applies.",
+      "clause": "uniform-sign-and-strict-determinant",
+      "conclusion": "The product of the selected sign and the determinant is strictly greater than zero for every eligible pair. This is the strict version of the inequality in Definition Two point One.",
+      "definitions": "A real sign is constrained by the disjunction of equality to one and equality to negative one. The matrix entry uses the reciprocal of q-gamma at the sum of the row and column points.",
+      "dependencies": "The Mathlib determinant on the finite row and column index type represents the signed determinant test in equation three. Taking the final entry of each finite signature and collecting individual signs back into finite signatures give the two implications.",
+      "hypotheses": "Both tuples are strictly increasing in the same finite index order and have positive entries, so their matrix is square and each kernel evaluation has a positive argument.",
+      "nonvacuity": "For each positive order there are increasing sample tuples in the positive real domain. Either allowed sign is nonzero, so a zero determinant cannot satisfy the conclusion.",
+      "quantifiers": "For every positive natural order there exists one sign for the fixed base. The sign is chosen before the universal quantifier over both point tuples.",
+      "scope_and_credit": "Strict sign regularity of every order is the Example Eight conjecture by Karp, Vishnyakova and Zhang. The target does not impose the finite discrete signature given in Lemma A point Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9ad09a3fc6ef31212423da6bfc7785e37992b6ea46ef1041217a46363fcb087",
+  "repository": "lean4human/L4H-20261212-023557-E2C9-ReciprocalQGammaKernelsAreStrictlySignRegular",
+  "reviewer_operation": "site-review-i6OeU5BFT9sxZ8xcuM-2bDlYi2oIYNrnSN1HEc5hsT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence of Example Eight provides the reciprocal q-gamma kernel, the base interval and the strict all-orders conjecture. The positive continuous axes follow the reciprocal gamma setup in Example Six. Example Seven supplies the function and product conventions. Definition Two point One supplies the point order, finite orders, fixed sign at each order and strict determinant direction. The source clauses account for these items in the frozen text and Lean target. The subsequent discrete lemma and the modified Bessel ratio conjecture have separate statements.",
+  "source_digest": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054",
+  "target_id": "proposition"
+}

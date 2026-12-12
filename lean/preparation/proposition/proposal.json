@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $0<q<1$, is the kernel $K_q(x,y)=1/\\Gamma_q(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?",
+      "id": "base-and-continuous-kernel",
+      "lean_fragment": "  ∀ q : ℝ, 0 < q → q < 1 →\n    let qPochhammer : ℝ → ℝ :=\n      fun a => tprod (fun k : ℕ => 1 - a * q ^ k)\n    let qGamma : ℝ → ℝ :=\n      fun z => Real.rpow (1 - q) (1 - z) * qPochhammer q /\n        qPochhammer (Real.rpow q z)\n    ∀ m : ℕ, 0 < m →\n      ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧\n        ∀ x y : Fin m → ℝ,\n          StrictMono x → StrictMono y →\n          (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n          0 < ε * Matrix.det (fun i j : Fin m => 1 / qGamma (x i + y j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ be real with $0<q<1$. For each real $z>0$, use the q-gamma function from Example Seven,\n$$\n\\Gamma_q(z)=(1-q)^{1-z}\\frac{(q;q)_\\infty}{(q^z;q)_\\infty},\n\\qquad\n(a;q)_\\infty=\\prod_{k=0}^{\\infty}(1-aq^k).\n$$",
+      "id": "infinite-product-and-q-gamma",
+      "lean_fragment": "    let qPochhammer : ℝ → ℝ :=\n      fun a => tprod (fun k : ℕ => 1 - a * q ^ k)\n    let qGamma : ℝ → ℝ :=\n      fun z => Real.rpow (1 - q) (1 - z) * qPochhammer q /\n        qPochhammer (Real.rpow q z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair of real tuples $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$ satisfies",
+      "id": "positive-increasing-tuples",
+      "lean_fragment": "        ∀ x y : Fin m → ℝ,\n          StrictMono x → StrictMono y →\n          (∀ i, 0 < x i) → (∀ j, 0 < y j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each such $q$ and every integer $m\\ge 1$, does there exist a sign $\\varepsilon\\in\\{-1,1\\}$ such that every pair of real tuples $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$ satisfies\n$$\n\\varepsilon\\,\\det\\!\\left(\\left[K_q(x_i,y_j)\\right]_{i,j=1}^{m}\\right)>0?\n$$\nThe same sign must work for all choices of the two tuples at fixed $q$ and $m$.",
+      "id": "uniform-sign-and-strict-determinant",
+      "lean_fragment": "    ∀ m : ℕ, 0 < m →\n      ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧\n        ∀ x y : Fin m → ℝ,\n          StrictMono x → StrictMono y →\n          (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n          0 < ε * Matrix.det (fun i j : Fin m => 1 / qGamma (x i + y j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1517981779d60d976361472e8212784ccd3648ce",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the infinite product defining the q-gamma function and the determinant test on two strictly increasing tuples of positive real numbers. At each order it asks for one sign that works for every admissible pair of tuples.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova, and Yi Zhang posed the continuous conjecture in the opening sentence of Example Eight. In Appendix A they established the related strict sign regularity through order three for a reciprocal finite q-Pochhammer kernel with one discrete coordinate.",
+      "motivation": "Sign regularity governs how functional series and integral transforms can preserve changes of monotonicity. The authors ask whether the reciprocal q-gamma kernel evaluated at sums of positive real inputs has a common nonzero determinant sign at every order, once the base and the order are fixed.",
+      "statement": "For every $0<q<1$, is the kernel $K_q(x,y)=1/\\Gamma_q(x+y)$ strictly sign regular of every order on $(0,\\infty)\\times(0,\\infty)$?\n\nEquivalently, for each such $q$ and every integer $m\\ge 1$, does there exist a sign $\\varepsilon\\in\\{-1,1\\}$ such that every pair of real tuples $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$ satisfies\n$$\n\\varepsilon\\,\\det\\!\\left(\\left[K_q(x_i,y_j)\\right]_{i,j=1}^{m}\\right)>0?\n$$\nThe same sign must work for all choices of the two tuples at fixed $q$ and $m$.",
+      "title": "Strict sign regularity of reciprocal q-gamma kernels at every order"
+    },
+    "zh": {
+      "contribution": "形式化目标给出定义 q 伽马函数的无穷乘积，以及对两组严格递增正实数列构造的行列式条件。对每个阶数，它要求存在一个适用于所有合格数组的符号。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 与 Yi Zhang 在例八首句提出连续核猜想。他们在附录 A 证明了单个坐标离散的有限倒 q 波赫哈默核截至三阶的严格符号正则性。",
+      "motivation": "符号正则性是论文研究函数级数和积分变换能否保持单调模式的基础。作者询问，固定底数与阶数后，在两个正实数之和处取倒 q 伽马函数得到的核，其所有有序行列式是否都具有同一非零符号。",
+      "statement": "对每个 $0<q<1$，核 $K_q(x,y)=1/\\Gamma_q(x+y)$ 在 $(0,\\infty)\\times(0,\\infty)$ 上是否对任意阶都严格符号正则？\n\n等价地，给定这样的 $q$ 和任意整数 $m\\ge 1$，是否存在符号 $\\varepsilon\\in\\{-1,1\\}$，使任意两组实数 $0<x_1<\\cdots<x_m$ 与 $0<y_1<\\cdots<y_m$ 都满足\n$$\n\\varepsilon\\,\\det\\!\\left(\\left[K_q(x_i,y_j)\\right]_{i,j=1}^{m}\\right)>0?\n$$\n固定 $q$ 和 $m$ 后，同一符号须适用于这两组点的所有取法。",
+      "title": "倒 q 伽马核的任意阶严格符号正则性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023557-E2C9-ReciprocalQGammaKernelsAreStrictlySignRegular",
+  "review_scope": {
+    "boundary_cases": "The endpoints of the base interval and the coordinate origin are excluded. Order one is included and order zero is excluded. Ties within either tuple are excluded, and the signed determinant must be strictly positive.",
+    "correspondence": {
+      "conclusion": "For each base and positive order a sign equal to positive or negative one must make the determinant of the reciprocal q-gamma matrix strictly positive for all eligible tuples.",
+      "correspondence": "Definition Two point One and its determinant inequality give a single sign per order for all ordered tuples. Taking the last sign from the condition through each order gives the Lean quantifiers. Conversely the finitely many signs combine into the signature through any specified order.",
+      "definitions": "Example Seven gives q-gamma as a real power times the ratio of infinite q-Pochhammer products. The finite factors run from index zero, and their infinite product is the limit represented by the Lean product over the natural numbers.",
+      "hypotheses": "The base is strictly between zero and one. Each tuple has the same positive integer length, is strictly increasing in its index, and consists of positive real numbers. The two positive axes follow the continuous reciprocal gamma setup in Example Six on the same page.",
+      "reviewer": "site-review-i6OeU5BFT9sxZ8xcuM-2bDlYi2oIYNrnSN1HEc5hsT4",
+      "scope": "The target is the continuous full-order conjecture in Example Eight. Its accompanying Appendix A result gives the signature through order three for the reciprocal finite q-Pochhammer kernel with one discrete coordinate.",
+      "source_statement": "Example Eight on page seven of the second arXiv version asks for strict sign regularity at every order of the reciprocal q-gamma kernel for every real base strictly between zero and one."
+    },
+    "dependencies": "The target uses Mathlib real powers, infinite products, finite ordered index types and matrix determinants. The mathematical anchors are Definition Two point One and Examples Six through Eight in the pinned paper.",
+    "domains": "The base lies in the open unit interval and both kernel coordinates lie on the positive real axis. Their sum is therefore in the positive real argument range of q-gamma. Each tuple is indexed by the finite linear order of the specified size.",
+    "nonvacuity": "The base can be one half and at every positive order the positive integers up to the order form an admissible tuple in each coordinate. The geometric deviations of the product factors from one are summable, so the defining products at the needed positive arguments converge to positive values.",
+    "preparer": "site-publication-1517981779d60d976361472e8212784ccd3648ce",
+    "reviewer": "site-review-i6OeU5BFT9sxZ8xcuM-2bDlYi2oIYNrnSN1HEc5hsT4",
+    "source_sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054",
+    "target_digest": "b027573d14dfcaa1f67fc35c28c84f0f921d33e2048178af828315096f0bc9c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Three, Example Eight, opening sentence on page seven. The function is defined in Example Seven and the sign condition in Definition Two point One on page three.",
+    "path": "README.md",
+    "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the continuous kernel conjecture in Example Eight and proved the related discrete result through order three in Appendix A, Lemma A point Two.",
+    "revision": "1517981779d60d976361472e8212784ccd3648ce",
+    "sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054"
+  },
+  "source_digest": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054",
+  "sources": {
+    "README.md": {
+      "sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q → q < 1 →\n    let qPochhammer : ℝ → ℝ :=\n      fun a => tprod (fun k : ℕ => 1 - a * q ^ k)\n    let qGamma : ℝ → ℝ :=\n      fun z => Real.rpow (1 - q) (1 - z) * qPochhammer q /\n        qPochhammer (Real.rpow q z)\n    ∀ m : ℕ, 0 < m →\n      ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧\n        ∀ x y : Fin m → ℝ,\n          StrictMono x → StrictMono y →\n          (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n          0 < ε * Matrix.det (fun i j : Fin m => 1 / qGamma (x i + y j))\n",
+    "state": "preparing",
+    "target_digest": "b027573d14dfcaa1f67fc35c28c84f0f921d33e2048178af828315096f0bc9c0"
+  },
+  "target_id": "proposition"
+}

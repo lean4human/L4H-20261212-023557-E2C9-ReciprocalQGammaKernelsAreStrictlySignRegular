@@ -24,6 +24,30 @@
           "value": "这一猜想询问，对每个底数参数及每个阶数，任意严格递增的正实数行点与列点所形成的核行列式是否具有同一非零符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints of the base interval and the coordinate origin are excluded. Order one is included and order zero is excluded. Ties within either tuple are excluded, and the signed determinant must be strictly positive.",
+        "correspondence": {
+          "conclusion": "For each base and positive order a sign equal to positive or negative one must make the determinant of the reciprocal q-gamma matrix strictly positive for all eligible tuples.",
+          "correspondence": "Definition Two point One and its determinant inequality give a single sign per order for all ordered tuples. Taking the last sign from the condition through each order gives the Lean quantifiers. Conversely the finitely many signs combine into the signature through any specified order.",
+          "definitions": "Example Seven gives q-gamma as a real power times the ratio of infinite q-Pochhammer products. The finite factors run from index zero, and their infinite product is the limit represented by the Lean product over the natural numbers.",
+          "hypotheses": "The base is strictly between zero and one. Each tuple has the same positive integer length, is strictly increasing in its index, and consists of positive real numbers. The two positive axes follow the continuous reciprocal gamma setup in Example Six on the same page.",
+          "reviewer": "site-review-i6OeU5BFT9sxZ8xcuM-2bDlYi2oIYNrnSN1HEc5hsT4",
+          "scope": "The target is the continuous full-order conjecture in Example Eight. Its accompanying Appendix A result gives the signature through order three for the reciprocal finite q-Pochhammer kernel with one discrete coordinate.",
+          "source_statement": "Example Eight on page seven of the second arXiv version asks for strict sign regularity at every order of the reciprocal q-gamma kernel for every real base strictly between zero and one."
+        },
+        "dependencies": "The target uses Mathlib real powers, infinite products, finite ordered index types and matrix determinants. The mathematical anchors are Definition Two point One and Examples Six through Eight in the pinned paper.",
+        "domains": "The base lies in the open unit interval and both kernel coordinates lie on the positive real axis. Their sum is therefore in the positive real argument range of q-gamma. Each tuple is indexed by the finite linear order of the specified size.",
+        "evidence": {
+          "audit_sha256": "cd103727b34209f0612c859a74b536872e1966a78656d327828c6815201466b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9ad09a3fc6ef31212423da6bfc7785e37992b6ea46ef1041217a46363fcb087"
+        },
+        "nonvacuity": "The base can be one half and at every positive order the positive integers up to the order form an admissible tuple in each coordinate. The geometric deviations of the product factors from one are summable, so the defining products at the needed positive arguments converge to positive values.",
+        "preparer": "site-publication-1517981779d60d976361472e8212784ccd3648ce",
+        "reviewer": "site-review-i6OeU5BFT9sxZ8xcuM-2bDlYi2oIYNrnSN1HEc5hsT4",
+        "source_sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054",
+        "target_digest": "b027573d14dfcaa1f67fc35c28c84f0f921d33e2048178af828315096f0bc9c0"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -36,7 +60,7 @@
         "revision": "1517981779d60d976361472e8212784ccd3648ce",
         "sha256": "be63d45f880a77b8f76dd3a7667c5c27fb12611fb74ef4b1d191ad459da6d054"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b027573d14dfcaa1f67fc35c28c84f0f921d33e2048178af828315096f0bc9c0"
     }
   }
